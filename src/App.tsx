@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -49,6 +49,13 @@ const ScrollToTop: React.FC<{ lenisRef: React.MutableRefObject<Lenis | null> }> 
   return null;
 };
 
+const PageWithContact: React.FC = () => (
+  <>
+    <Outlet />
+    <ContactSection />
+  </>
+);
+
 export const App: React.FC = () => {
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -90,15 +97,16 @@ export const App: React.FC = () => {
           <Navbar />
           <main className="relative z-10 flex-1">
             <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/experience" element={<ExperiencePage />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/projects/:id" element={<CaseStudy />} />
-              <Route path="/contributions" element={<Contributions />} />
+              <Route element={<PageWithContact />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/experience" element={<ExperiencePage />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/projects/:id" element={<CaseStudy />} />
+                <Route path="/contributions" element={<Contributions />} />
+              </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
-          <ContactSection />
           <Footer />
         </div>
       </BrowserRouter>
