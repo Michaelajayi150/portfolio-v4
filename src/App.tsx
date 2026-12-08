@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -17,20 +17,41 @@ import { NotFound } from "./pages/NotFound";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ScrollToTop: React.FC = () => {
-  const { pathname } = useLocation();
+const ScrollToTop: React.FC<{ lenisRef: React.MutableRefObject<Lenis | null> }> = ({
+  lenisRef,
+}) => {
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-    // Refresh ScrollTrigger measurements when route height changes
+    if (hash) {
+      const target = document.querySelector<HTMLElement>(hash);
+      if (target) {
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(target, { offset: -80 });
+        } else {
+          target.scrollIntoView({ behavior: "smooth" });
+        }
+        return;
+      }
+    }
+
+    // Reset both Lenis internal scroll state and native window scroll immediately
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true, force: true });
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    document.documentElement.scrollTop = 0;
+
     const t = window.setTimeout(() => ScrollTrigger.refresh(), 100);
     return () => window.clearTimeout(t);
-  }, [pathname]);
+  }, [pathname, hash, lenisRef]);
 
   return null;
 };
 
 export const App: React.FC = () => {
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
@@ -44,7 +65,7 @@ export const App: React.FC = () => {
       wheelMultiplier: 0.9,
     });
 
-    // Sync Lenis with GSAP ScrollTrigger per best practices
+    lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
     const updateTicker = (time: number) => {
@@ -56,13 +77,14 @@ export const App: React.FC = () => {
     return () => {
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
   return (
     <ThemeProvider>
       <BrowserRouter>
-        <ScrollToTop />
+        <ScrollToTop lenisRef={lenisRef} />
         <div className="relative min-h-screen bg-canvas text-ink flex flex-col font-body transition-colors duration-200 selection:bg-accent/20 selection:text-accent">
           <AmbientCodeBackdrop />
           <Navbar />

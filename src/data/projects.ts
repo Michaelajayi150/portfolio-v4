@@ -221,7 +221,7 @@ export const PROJECTS: Project[] = [
     architectureNotes: [
       "React Native cross-platform codebase targeting Android and iOS devices.",
       "Modular design system with reusable inputs, transaction lists, and balance cards.",
-      "Integration with backend loan microservices (`banicoop-server` / `loan-gateway`).",
+      "Integration with backend loan and member account microservices.",
       "Client-side caching and graceful error handling for varying network conditions."
     ],
     keyContributions: [
@@ -263,7 +263,7 @@ export const PROJECTS: Project[] = [
     keyContributions: [
       "12 verified authored commits by Ajayi Michael focusing on analytics and interaction systems.",
       "Implemented Amplitude session replay and unique user telemetry pipelines.",
-      "Engineered animated modal architectures in `src/animation/modal.ts` and enhanced waitlist conversion flows.",
+      "Engineered animated modal architectures and enhanced waitlist conversion flows.",
       "Preserved confidentiality of internal institutional detection models and proprietary scoring algorithms."
     ],
     technicalHighlights: [
@@ -290,7 +290,7 @@ export const PROJECTS: Project[] = [
     problem: "Habit trackers frequently experience high churn due to manual logging fatigue, unreliable push reminders, and query bottlenecks when scaling relational behavioral records on NoSQL stores.",
     solution: "Built cross-platform mobile features with Expo and FCM push notifications, migrated the data layer from Firestore to normalized PostgreSQL, and offloaded scheduled jobs to decoupled Redis + BullMQ workers.",
     architectureNotes: [
-      "Expo 54 cross-platform mobile client (`threedhabits-mobile` v1.0.5) with React Native 0.81.5 and Firebase Cloud Messaging (FCM) for scheduled reminders.",
+      "Expo 54 cross-platform mobile client with React Native 0.81.5 and Firebase Cloud Messaging (FCM) for scheduled reminders.",
       "Full schema migration from NoSQL (Firestore) to structured PostgreSQL with Drizzle ORM, normalized schemas, and indexes.",
       "Decoupled background task workers powered by Redis and BullMQ on a Node 22 / Hono backend to reduce synchronous API latency.",
       "Custom native Swift & Kotlin modules interfacing with Apple ScreenTime, Android UsageStats, HealthKit, and Google Health Connect."

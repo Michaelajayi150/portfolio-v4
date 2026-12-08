@@ -17,7 +17,7 @@ export const EXPERIENCES: Experience[] = [
   {
     id: "petrong",
     company: "Petrong Software Solutions",
-    role: "Junior Frontend & Mobile App Developer",
+    role: "Mobile App Developer",
     period: "Oct 2026 – Present",
     location: "Remote · Lagos, Nigeria",
     website: "https://www.petrongsoftware.com",
@@ -122,7 +122,7 @@ export const EXPERIENCES: Experience[] = [
     highlights: [
       "Contributed to the production waitlist web platform with high-conversion landing flows.",
       "Integrated Amplitude browser analytics with session replay plugins for conversion tracking.",
-      "Engineered animated modal architectures using Framer Motion (`src/animation/modal.ts`).",
+      "Engineered animated modal architectures using Framer Motion for responsive viewports.",
       "Maintained strict boundaries separating public web telemetry from internal fraud models."
     ],
     skills: ["React 18", "TypeScript", "Vite", "Framer Motion", "TanStack Query", "Amplitude Analytics"],
