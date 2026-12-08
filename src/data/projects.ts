@@ -62,6 +62,14 @@ export const PROJECTS: Project[] = [
     featuredOrder: 1,
     tags: ["React Native", "Expo 54", "NestJS 10", "Turborepo", "MongoDB", "Stripe Connect", "Socket.io"],
     isPrivateRepo: true,
+    companyUrl: "https://jollofspace.com/",
+    liveUrl: "https://jollofspace.com/",
+    screenshot: {
+      src: "/screenshots/jollofspace.png",
+      alt: "JollofSpace African food and grocery delivery marketplace website",
+      caption: "Live platform at jollofspace.com, connecting diaspora customers with local African restaurants and grocery vendors.",
+      urlLabel: "jollofspace.com"
+    },
     summary: "A production-grade multi-vendor marketplace connecting African diaspora grocery stores and restaurants with customers, featuring real-time rider tracking, delivery PIN hand-offs, and automated vendor payouts.",
     problem: "African grocery stores and ethnic food vendors in the diaspora struggle with fragmented ordering, lack of real-time courier visibility, and complex multi-vendor checkout logistics.",
     solution: "Engineered cross-platform customer mobile flows in React Native / Expo 54 and contributed backend payment, tax, and delivery API workflows inside a shared TypeScript monorepo.",
@@ -77,7 +85,7 @@ export const PROJECTS: Project[] = [
         heading: "Payments, Logistics Integration & Rendering Performance",
         paragraphs: [
           "Beyond the UI layer, I integrated RESTful endpoints, Stripe payment flows, and third-party courier dispatch workflows so orders moved cleanly from checkout to fulfillment. I also contributed backend delivery and tax calculation logic within the shared NestJS workspace.",
-          "A major part of my day-to-day engineering work involved profiling and fixing client-side rendering bottlenecks across lower-end Android and iOS devices — trimming unnecessary re-renders, reducing memory overhead during list browsing, and hardening edge-case network recovery during checkout."
+          "A major part of my day-to-day engineering work involved profiling and fixing client-side rendering bottlenecks across lower-end Android and iOS devices: trimming unnecessary re-renders, reducing memory overhead during list browsing, and hardening edge-case network recovery during checkout."
         ]
       }
     ],
@@ -122,7 +130,7 @@ export const PROJECTS: Project[] = [
         heading: "Why Deterministic Tracing Beats Black-Box Guessing",
         paragraphs: [
           "TRACE started from a practical observation: financial discrepancies in real merchant operations rarely look like textbook fraud. More often, a POS batch settles 24 hours late, a rider delivers a partial order, or two invoices reference the same bank transfer. Sending raw ledgers to a black-box LLM without deterministic verification introduces hallucination risk.",
-          "I designed TRACE around a deterministic client-side graph engine in TypeScript. Every customer, order, invoice, POS slip, and bank deposit is modeled as a traceable node, and discrepancies are evaluated through an explicit state machine that classifies each anomaly as missing, duplicate, partial, misattributed, or a false alarm — with transparent supporting evidence."
+          "I designed TRACE around a deterministic client-side graph engine in TypeScript. Every customer, order, invoice, POS slip, and bank deposit is modeled as a traceable node, and discrepancies are evaluated through an explicit state machine that classifies each anomaly as missing, duplicate, partial, misattributed, or a false alarm, with transparent supporting evidence."
         ]
       },
       {
@@ -167,7 +175,7 @@ export const PROJECTS: Project[] = [
     screenshot: {
       src: "/screenshots/linkforte-loans.png",
       alt: "Linkforte Micro-Lending public web platform homepage",
-      caption: "Live public web presence at linkfortelimited.com — customer entry point into the digital loan application workflow.",
+      caption: "Live public web presence at linkfortelimited.com, serving as the customer entry point into the digital loan application workflow.",
       urlLabel: "linkfortelimited.com"
     },
     summary: "A production loan origination platform comprising a customer-facing loan application portal, automated underwriting workflows, and an internal loan administration console.",
@@ -178,7 +186,7 @@ export const PROJECTS: Project[] = [
         heading: "Replacing Paperwork Bottlenecks with Structured Digital Flows",
         paragraphs: [
           "At Linkforte Group, borrowers previously had to navigate slow manual reviews where missing KYC documents or inconsistent application fields stalled approvals. My role spanned both the frontend web interfaces and the backend Node.js/Express services powering loan intake.",
-          "On the client side, I built responsive React and TypeScript interfaces for the public web presence, borrower loan application flow, and internal administrative dashboard — focusing on clear step-by-step validation so incomplete submissions were caught before ever reaching review officers."
+          "On the client side, I built responsive React and TypeScript interfaces for the public web presence, borrower loan application flow, and internal administrative dashboard, focusing on clear step-by-step validation so incomplete submissions were caught before ever reaching review officers."
         ]
       },
       {
@@ -232,7 +240,7 @@ export const PROJECTS: Project[] = [
       {
         heading: "Prioritizing Mobile Speed Without Sacrificing Visual Craft",
         paragraphs: [
-          "Footwear e-commerce lives or dies on mobile visual presentation — shoppers expect crisp product galleries, smooth swipe gestures, and instant category browsing even on slower cellular connections. Heavy single-page store templates often ship hundreds of kilobytes of JavaScript before the first product photo becomes interactive.",
+          "Footwear e-commerce lives or dies on mobile visual presentation. Shoppers expect crisp product galleries, smooth swipe gestures, and instant category browsing even on slower cellular connections. Heavy single-page store templates often ship hundreds of kilobytes of JavaScript before the first product photo becomes interactive.",
           "I chose Astro 5 with React 19 Islands so static catalog pages, SEO metadata, and layout shells render with minimal client JavaScript, while interactive product galleries and catalog filters hydrate selectively only where users actually interact."
         ]
       },
@@ -340,7 +348,7 @@ export const PROJECTS: Project[] = [
       {
         heading: "Hardening Backend Financial Ledgers",
         paragraphs: [
-          "On the server side, I worked with Node.js, Express.js, and PostgreSQL to maintain secure financial ledgers for member accounts and operations — implementing tokenized JWT authentication, role-based access control (RBAC), and payload encryption across API endpoints to safeguard sensitive financial data."
+          "On the server side, I worked with Node.js, Express.js, and PostgreSQL to maintain secure financial ledgers for member accounts and operations, implementing tokenized JWT authentication, role-based access control (RBAC), and payload encryption across API endpoints to safeguard sensitive financial data."
         ]
       }
     ],
@@ -390,7 +398,7 @@ export const PROJECTS: Project[] = [
       {
         heading: "Focused Frontend Ownership: Analytics & Interaction Polish",
         paragraphs: [
-          "On Wuzit AI, my contributions were tightly scoped to the public-facing React 18 / Vite web platform — cleanly separated from the company's internal fraud detection models. The goal was to make waitlist onboarding feel crisp and give the product team actionable visibility into user journeys.",
+          "On Wuzit AI, my contributions were tightly scoped to the public-facing React 18 / Vite web platform, cleanly separated from the company's internal fraud detection models. The goal was to make waitlist onboarding feel crisp and give the product team actionable visibility into user journeys.",
           "Across 12 verified commits, I instrumented Amplitude browser analytics with session replay and unique-user tracking around waitlist conversion events, and refined modal dialog choreography using Framer Motion so interactions stayed fluid across desktop and mobile viewports."
         ]
       }

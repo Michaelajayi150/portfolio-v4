@@ -76,7 +76,7 @@ export const Home: React.FC = () => {
 
   return (
     <div ref={heroRef} className="pt-28 md:pt-36">
-      {/* 1. HERO SECTION — Full-Width Editorial Architectural Layout */}
+      {/* 1. HERO SECTION: Full-Width Editorial Architectural Layout */}
       <section className="max-w-6xl mx-auto px-5 sm:px-8 mb-24 md:mb-36">
         {/* Top Metadata Rail */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-borderSubtle">
@@ -183,7 +183,7 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. FLAGSHIP SHOWCASE — Editorial Spread (JollofSpace) */}
+      {/* 2. FLAGSHIP SHOWCASE: Editorial Spread (JollofSpace) */}
       <section
         id="flagship-showcase"
         ref={flagshipSpreadRef}
@@ -246,9 +246,18 @@ export const Home: React.FC = () => {
                     Read Architectural Case Study
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
+                  <a
+                    href="https://jollofspace.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-inkSecondary hover:text-accent transition-colors underline-offset-4 hover:underline"
+                  >
+                    Visit jollofspace.com
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
                   <span className="inline-flex items-center gap-1.5 text-xs font-mono text-inkMuted">
                     <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                    Private Org Repo · Walkthrough Available
+                    Private Org Repo
                   </span>
                 </div>
               </div>
@@ -423,7 +432,7 @@ export const Home: React.FC = () => {
                     {exp.company}
                   </h3>
                   <span className="text-xs font-mono text-inkMuted">
-                    — {exp.role}
+                    ({exp.role})
                   </span>
                 </div>
                 <p className="text-sm text-inkSecondary max-w-2xl font-normal leading-relaxed">

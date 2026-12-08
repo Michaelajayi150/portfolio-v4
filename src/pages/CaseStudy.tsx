@@ -195,7 +195,7 @@ export const CaseStudy: React.FC = () => {
           </div>
         </div>
 
-        {/* SVG Architecture Blueprint — Public / Personal Projects Only */}
+        {/* SVG Architecture Blueprint (Public / Personal Projects Only) */}
         {project.showArchitectureDiagram && <ArchitectureDiagram projectId={project.id} />}
 
         {/* Personally Authored Implementation Scope */}

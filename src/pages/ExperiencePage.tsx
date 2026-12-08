@@ -168,10 +168,10 @@ export const ExperiencePage: React.FC = () => {
           </div>
           <div className="flex flex-wrap gap-2 pt-4 border-t border-borderSubtle">
             <span className="text-xs font-mono px-3 py-1 rounded-full bg-surface2 text-inkSecondary border border-borderSubtle">
-              Frontend Development Finalist — HNGi9 Internship
+              Frontend Development Finalist, HNGi9 Internship
             </span>
             <span className="text-xs font-mono px-3 py-1 rounded-full bg-surface2 text-inkSecondary border border-borderSubtle">
-              JavaScript Algorithms and Data Structures — FreeCodeCamp
+              JavaScript Algorithms and Data Structures, FreeCodeCamp
             </span>
           </div>
         </div>
